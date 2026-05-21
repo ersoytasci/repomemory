@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg
+
+# Generated when you scan this repo locally (do not publish)
+.memory/
+
+# Generated Cursor rule when running scan on this repo
+.cursor/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

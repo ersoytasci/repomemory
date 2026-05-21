@@ -1,0 +1,20 @@
+services:
+  repomemory:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: repomemory:0.4.0
+    # Target repo is mounted read-write so .memory/ and .cursor/ land on the host.
+    volumes:
+      - ${REPO_PATH:-.}:/workspace:rw
+    working_dir: /workspace
+    environment:
+      - OPENAI_API_KEY
+      - ANTHROPIC_API_KEY
+      - GEMINI_API_KEY
+      - LITELLM_API_KEY
+      - REPOMEMORY_MODEL
+    stdin_open: true
+    tty: true
+    entrypoint: ["repomemory"]
+    command: ["scan", "/workspace"]
